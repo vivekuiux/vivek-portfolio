@@ -1,0 +1,60 @@
+/* The resume page: same look as the PDF (Plus Jakarta Sans, teal), on a light grey desk. */
+.page { --ink: #111827; --text: #1F2937; --mute: #4B5563; --teal: #2F7A6D; --line: #E5E7EB; --g: clamp(16px, 3.2vw, 48px);
+  min-height: 100svh; background: #F4F4F2; color: var(--text); }
+
+.bar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px var(--g);
+  background: rgba(244, 244, 242, 0.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.back { font: 600 17px var(--f-cond, inherit); color: var(--ink); text-decoration: none; }
+.back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.download { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--teal); color: #FFFFFF;
+  font: 600 14px inherit; font-family: inherit; text-decoration: none; transition: background-color 200ms ease, transform 200ms ease; }
+.download:hover { background: #24655A; transform: translateY(-1px); }
+.download:focus-visible, .back:focus-visible, .work:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+/* the sheet */
+.sheet { width: min(820px, calc(100% - 2 * var(--g))); margin: 18px auto 0; padding: clamp(24px, 5vw, 56px) clamp(20px, 5.5vw, 60px);
+  background: #FFFFFF; border-radius: 4px; box-shadow: 0 0 0 1px #E7E7E3, 0 30px 60px -40px rgba(0, 0, 0, 0.35); font-size: 15px; line-height: 1.55; }
+.sheet a { color: inherit; text-decoration: none; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 18px; border-bottom: 2px solid var(--teal); }
+.head h1 { margin: 0; font-size: clamp(30px, 4.4vw, 40px); font-weight: 600; line-height: 1.05; color: var(--ink); letter-spacing: -0.01em; }
+.role { margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); }
+.contact { display: grid; justify-items: end; gap: 2px; font-size: 14px; color: var(--ink); }
+.t { color: var(--teal) !important; }
+
+.sheet h2 { margin: 26px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
+.summary { margin: 0; }
+.summary, .job li { color: var(--text); }
+.job { margin-top: 16px; }
+.job:first-of-type { margin-top: 0; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.job h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+.when { font-size: 14px; color: var(--mute); white-space: nowrap; }
+.title { margin: 2px 0 0; font-size: 15px; font-weight: 600; color: var(--teal); }
+.where { font-size: 13.5px; font-style: italic; color: var(--mute); }
+.job ul { margin: 8px 0 0; padding-left: 20px; }
+.job li { margin: 5px 0; padding-left: 3px; }
+.job li::marker { color: var(--teal); }
+.job b { font-weight: 600; color: var(--ink); }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 24px; }
+.cols h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--teal); }
+.plain { margin: 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.7; }
+.ed { margin: 0 0 10px; display: grid; font-size: 14.5px; }
+.ed b { font-weight: 600; color: var(--ink); }
+
+.foot { display: flex; justify-content: center; align-items: center; gap: 22px; padding: 28px var(--g) 56px; }
+.work { font-weight: 600; color: var(--ink); text-decoration: none; }
+.work:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 640px) {
+  .head { flex-direction: column; align-items: flex-start; }
+  .contact { justify-items: start; }
+  .row { flex-direction: column; gap: 0; }
+  .cols { grid-template-columns: 1fr; gap: 16px; }
+  .bar .download { padding: 9px 14px; font-size: 13px; }
+}
+@media print {
+  .bar, .foot { display: none; }
+  .page { background: #FFFFFF; }
+  .sheet { box-shadow: none; margin: 0 auto; }
+}

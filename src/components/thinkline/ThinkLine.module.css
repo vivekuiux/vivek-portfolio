@@ -1,0 +1,33 @@
+/* ─── §3 How I think · the line draws the idea ─── */
+.section { position: relative; height: 480vh; background: #FFFFFF; color: #0A0A0A; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #FFFFFF; --g: clamp(20px, 3.2vw, 48px); }
+.sampler { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.btnLabel { position: absolute; z-index: 1; display: grid; place-items: center; font-family: var(--f-sans); font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A; opacity: 0; transform: translateY(6px); transition: opacity 300ms ease, transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1); pointer-events: none; white-space: nowrap; }
+.btnOn { opacity: 1; transform: none; transition-delay: 250ms; }
+/* same title style as the other sections ("Hung on the line.") */
+.head { position: absolute; z-index: 2; left: var(--g); top: clamp(28px, 6vh, 64px); pointer-events: none; }
+.title { margin: 0; font: 600 clamp(52px, 7.4vw, 132px) / 0.88 var(--f-cond); letter-spacing: -0.045em; }
+.title em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.035em; }
+
+/* description bottom-left, giant word bottom-right (same composition as the hero) */
+.copy { position: absolute; z-index: 2; left: var(--g); right: var(--g); bottom: clamp(28px, 6vh, 64px); display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; pointer-events: none; }
+.desc { margin: 0; max-width: min(460px, 38vw); font: 400 clamp(19px, 1.7vw, 26px) / 1.28 var(--f-sans); letter-spacing: -0.012em; animation: up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both; }
+.desc span { color: #8A8A8A; }
+.word { margin: 0; font: 600 clamp(64px, 9vw, 160px) / 0.86 var(--f-cond); letter-spacing: -0.045em; white-space: nowrap; animation: inR 900ms cubic-bezier(0.6, 0, 0.2, 1) both; }
+.final .word { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.035em; font-size: clamp(48px, 6.4vw, 116px); }
+@keyframes inR { from { clip-path: inset(0 0 0 100%); transform: translateX(6%); } to { clip-path: inset(-10% 0 -10% 0); transform: none; } }
+@keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 759px) {
+  .copy { flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
+  .desc { max-width: none; font-size: 17px; }
+  .word { font-size: clamp(52px, 15vw, 80px); }
+  .final .word { font-size: clamp(36px, 10vw, 56px); white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desc, .word { animation: none; }
+}
+
+@media (max-width: 759px) { .section { height: 340vh; } }

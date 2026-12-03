@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" fill="none" font-family="IBM Plex Sans, Arial, sans-serif">
+  <rect width="1280" height="800" fill="#FFFFFF"/>
+  <!-- sidebar -->
+  <rect x="0" y="0" width="220" height="800" fill="#F6F6F4"/>
+  <rect x="28" y="30" width="34" height="34" rx="8" fill="#0A0A0A"/>
+  <text x="76" y="53" font-size="18" font-weight="600" fill="#0A0A0A">Somhako</text>
+  <g fill="#0A0A0A" font-size="14">
+    <rect x="20" y="104" width="180" height="38" rx="8" fill="#0A0A0A"/>
+    <text x="40" y="128" fill="#FFFFFF">Pipeline</text>
+    <text x="40" y="176" fill="#6B6B6B">Jobs</text>
+    <text x="40" y="214" fill="#6B6B6B">Candidates</text>
+    <text x="40" y="252" fill="#6B6B6B">Interviews</text>
+    <text x="40" y="290" fill="#6B6B6B">Offers</text>
+    <text x="40" y="328" fill="#6B6B6B">Reports</text>
+  </g>
+  <!-- header -->
+  <text x="256" y="58" font-size="26" font-weight="600" fill="#0A0A0A">Senior Product Designer</text>
+  <text x="256" y="86" font-size="14" fill="#6B6B6B">142 applicants · 5 stages · Remote</text>
+  <rect x="1060" y="36" width="188" height="40" rx="20" fill="#0A0A0A"/>
+  <text x="1104" y="61" font-size="14" font-weight="500" fill="#FFFFFF">+ Add candidate</text>
+  <!-- kanban -->
+  <g font-size="13">
+    <g transform="translate(256 120)">
+      <text x="0" y="16" font-weight="600" fill="#0A0A0A">Applied · 64</text>
+      <rect y="32" width="230" height="96" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
+      <circle cx="26" cy="62" r="12" fill="#E4E4E0"/><rect x="48" y="54" width="120" height="9" rx="4" fill="#0A0A0A"/><rect x="48" y="70" width="80" height="7" rx="3" fill="#BDBDB8"/>
+      <rect x="16" y="98" width="56" height="18" rx="9" fill="#F1F1EE"/><rect x="80" y="98" width="44" height="18" rx="9" fill="#F1F1EE"/>
+      <rect y="140" width="230" height="96" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
+      <circle cx="26" cy="170" r="12" fill="#E4E4E0"/><rect x="48" y="162" width="100" height="9" rx="4" fill="#0A0A0A"/><rect x="48" y="178" width="70" height="7" rx="3" fill="#BDBDB8"/>
+      <rect y="248" width="230" height="96" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
+      <circle cx="26" cy="278" r="12" fill="#E4E4E0"/><rect x="48" y="270" width="130" height="9" rx="4" fill="#0A0A0A"/><rect x="48" y="286" width="60" height="7" rx="3" fill="#BDBDB8"/>
+    </g>
+    <g transform="translate(506 120)">
+      <text x="0" y="16" font-weight="600" fill="#0A0A0A">Screening · 31</text>
+      <rect y="32" width="230" height="96" rx="10" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2"/>
+      <circle cx="26" cy="62" r="12" fill="#0A0A0A"/><rect x="48" y="54" width="110" height="9" rx="4" fill="#0A0A0A"/><rect x="48" y="70" width="90" height="7" rx="3" fill="#BDBDB8"/>
+      <rect x="16" y="98" width="70" height="18" rx="9" fill="#0A0A0A"/><text x="26" y="111" font-size="10" fill="#FFFFFF">Strong fit</text>
+      <rect y="140" width="230" height="96" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
+      <circle cx="26" cy="170" r="12" fill="#E4E4E0"/><rect x="48" y="162" width="96" height="9" rx="4" fill="#0A0A0A"/><rect x="48" y="178" width="76" height="7" rx="3" fill="#BDBDB8"/>
+    </g>
+    <g transform="translate(756 120)">
+      <text x="0" y="16" font-weight="600" fill="#0A0A0A">Interview · 18</text>
+      <rect y="32" width="230" height="96" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
+      <circle cx="26" cy="62" r="12" fill="#E4E4E0"/><rect x="48" y="54" width="104" height="9" rx="4" fill="#0A0A0A"/><rect x="48" y="70" width="64" height="7" rx="3" fill="#BDBDB8"/>
+      <rect y="140" width="230" height="96" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
+      <circle cx="26" cy="170" r="12" fill="#E4E4E0"/><rect x="48" y="162" width="124" height="9" rx="4" fill="#0A0A0A"/><rect x="48" y="178" width="84" height="7" rx="3" fill="#BDBDB8"/>
+    </g>
+    <g transform="translate(1006 120)">
+      <text x="0" y="16" font-weight="600" fill="#0A0A0A">Offer · 4</text>
+      <rect y="32" width="242" height="96" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
+      <circle cx="26" cy="62" r="12" fill="#E4E4E0"/><rect x="48" y="54" width="112" height="9" rx="4" fill="#0A0A0A"/><rect x="48" y="70" width="70" height="7" rx="3" fill="#BDBDB8"/>
+    </g>
+  </g>
+  <!-- chart strip -->
+  <rect x="256" y="500" width="992" height="260" rx="12" fill="#F6F6F4"/>
+  <text x="282" y="536" font-size="15" font-weight="600" fill="#0A0A0A">Time to hire</text>
+  <polyline points="282,720 400,690 520,700 640,640 760,650 880,600 1000,610 1120,560 1220,570" stroke="#0A0A0A" stroke-width="3" fill="none"/>
+  <g stroke="#E4E4E0"><line x1="282" y1="600" x2="1222" y2="600"/><line x1="282" y1="660" x2="1222" y2="660"/><line x1="282" y1="720" x2="1222" y2="720"/></g>
+</svg>

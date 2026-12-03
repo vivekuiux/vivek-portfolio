@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# vivekux.com — v2026
 
-## Getting Started
+Vivek's portfolio landing page. Next.js 16 (App Router, Cache Components) + TypeScript, plain CSS.
+Design decisions live in `../research/` (audit, blueprint, type/colour/layout/motion specimens).
 
-First, run the development server:
+## Run it
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Edits show up live.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build && npm run start   # production check
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where to edit things
 
-## Learn More
+| What | File |
+|---|---|
+| **All text** (bio, beliefs, process hops, diff rows, links, email) | `src/content/site.ts` |
+| Colours, type, spacing, motion timings (design tokens) | top of `src/app/globals.css` |
+| Hero network map (nodes, angles, labels) | `src/components/NetworkMap.tsx` |
+| Placeholder case study page | `src/app/work/[slug]/page.tsx` |
+| Case study cover images | `public/work/` |
 
-To learn more about Next.js, take a look at the following resources:
+Anything marked **DRAFT** in `site.ts` is placeholder copy and should be replaced with your own words.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Still needed before launch
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [ ] Your photo (replace the "PHOTO PENDING" box in `Snapshot.tsx`)
+- [ ] Your real opinions for §7 Beliefs
+- [ ] One honest line per process hop (§4)
+- [ ] Edits to the 2021 → 2026 diff rows and bio (§6)
+- [ ] Handwriting scan for Designer Mode notes (currently Plex Serif italic in pink)
+- [ ] Real case studies (currently "Provisioning" placeholders)
 
-## Deploy on Vercel
+## Design rules (don't break these)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Never look like an AI/template site: no gradients, glows, pills, bouncy springs, marquees or smooth-scroll hijacking.
+- Glass only in the nav and the Lab.
+- Geist Pixel only for short machine strings, never below 15px.
+- Every animation has a reduced-motion path; real text always stays in the DOM.
+- Press **D** on any page for Designer Mode.

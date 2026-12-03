@@ -1,0 +1,35 @@
+/* ─── §3 Perspective · anamorphic word sculpture ─── */
+.section { position: relative; height: 520vh; background: #FFFFFF; color: #0A0A0A; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #FFFFFF; --g: clamp(20px, 3.2vw, 48px); user-select: none; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.head { position: absolute; z-index: 2; left: var(--g); right: var(--g); top: clamp(24px, 5vh, 52px); display: flex; justify-content: space-between; align-items: baseline; gap: 24px; pointer-events: none; }
+.kicker { margin: 0; font: 600 clamp(22px, 2vw, 30px) var(--f-cond); letter-spacing: -0.01em; }
+.kicker em { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+.readout { margin: 0; font-family: var(--f-pix); font-size: 15px; display: flex; gap: 10px; }
+.dim { color: #9A9A9A; }
+
+.copy { position: absolute; z-index: 2; left: var(--g); bottom: clamp(32px, 8vh, 80px); max-width: min(560px, 46vw); pointer-events: none; }
+.copy { isolation: isolate; }
+.copy::before { content: ""; position: absolute; inset: -40px -60px -30px -50px; z-index: -1; background: radial-gradient(closest-side, #FFFFFF 62%, rgba(255, 255, 255, 0)); }
+.k { margin: 0 0 12px; font-family: var(--f-pix); font-size: 15px; color: #9A9A9A; animation: in 500ms ease both; }
+.d { margin: 0; font: 400 clamp(22px, 2.1vw, 32px) / 1.22 var(--f-sans); letter-spacing: -0.015em; animation: in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both; }
+.d span { color: #9A9A9A; }
+.final { max-width: min(760px, 60vw); }
+.final .d { font: 600 clamp(40px, 5vw, 84px) / 0.95 var(--f-cond); letter-spacing: -0.035em; }
+.final .d span { display: block; margin-top: 16px; font: 400 clamp(18px, 1.5vw, 22px) / 1.35 var(--f-sans); letter-spacing: -0.01em; max-width: 460px; }
+@keyframes in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.hint { position: absolute; z-index: 2; right: var(--g); bottom: clamp(32px, 8vh, 80px); font-family: var(--f-pix); font-size: 15px; color: #9A9A9A; pointer-events: none; }
+
+@media (max-width: 759px) {
+  .copy { max-width: none; right: var(--g); bottom: 64px; }
+  .d { font-size: 20px; }
+  .hint { bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k, .d { animation: none; }
+}
+
+.credit { position: absolute; z-index: 2; right: var(--g); bottom: 20px; margin: 0; max-width: 360px; text-align: right; font: 400 11px / 1.4 var(--f-sans); color: #B0B0B0; pointer-events: none; }
+@media (max-width: 759px) { .credit { display: none; } }
