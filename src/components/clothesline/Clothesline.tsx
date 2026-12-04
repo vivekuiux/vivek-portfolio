@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import s from "./Clothesline.module.css";
 import { GlassArtCover, IotCover, NetworkCover, WellnessCover } from "./Covers";
 
@@ -25,23 +25,16 @@ const PRINTS: Print[] = [
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 export default function Clothesline() {
-  const router = useRouter();
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const cards = useRef<(HTMLDivElement | null)[]>([]);
-
-  const open = (i: number) => {
-    const pr = PRINTS[i];
-    if (pr.slug) router.push(`/work/${pr.slug}`);
-    else window.location.href = "mailto:viveksheetwal2000@gmail.com";
-  };
-  const openRef = useRef(open);
-  useEffect(() => { openRef.current = open; });
+  const cards = useRef<(HTMLAnchorElement | null)[]>([]);
+  // Each card is a real link, so the browser handles clicks, taps and keys reliably and the page preloads.
+  // The only time we stop a click is when the mouse actually dragged the card to swing it.
+  const dragged = useRef(false);
 
   useEffect(() => {
-    const open = (i: number) => openRef.current(i);
     const st = stage.current!, tr = track.current!, cv = canvas.current!, ctx = cv.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const n = PRINTS.length;
@@ -135,33 +128,35 @@ export default function Clothesline() {
     const local = (e: PointerEvent) => { const r = st.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     const onMove = (e: PointerEvent) => { const p = local(e); ptr.x = p.x; ptr.y = p.y; ptr.in = true; };
     const onLeave = () => { ptr.in = false; };
-    // Mouse: drag to swing, click to open. Touch: the page scrolls as normal; a quick tap opens.
-    let tap = -1;
+    // Mouse: press and pull to swing a card. A plain click is left to the link. Touch: native taps and scrolling.
+    let far = 0;
     const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
       const el = (e.target as HTMLElement).closest("[data-print]") as HTMLElement | null;
       if (!el) return;
       const p = local(e); ptr.x = p.x; ptr.y = p.y;
-      downAt = { x: p.x, y: p.y, t: performance.now() };
-      if (e.pointerType !== "mouse") { tap = Number(el.dataset.print); return; }
+      downAt = { x: p.x, y: p.y, t: e.timeStamp };
+      far = 0; dragged.current = false;
       drag = Number(el.dataset.print);
-      try { st.setPointerCapture(e.pointerId); } catch { /* pointer already released */ }
     };
-    const onUp = (e: PointerEvent) => {
-      const p = local(e);
-      const quick = Math.hypot(p.x - downAt.x, p.y - downAt.y) < 10 && performance.now() - downAt.t < 450;
-      if (tap >= 0) { const i = tap; tap = -1; if (quick) open(i); return; }
+    const onWinMove = (e: PointerEvent) => {
       if (drag < 0) return;
-      const i = drag;
-      drag = -1;
-      if (quick) open(i); // a click opens the case study
+      const p = local(e); ptr.x = p.x; ptr.y = p.y;
+      far = Math.max(far, Math.hypot(p.x - downAt.x, p.y - downAt.y));
     };
-    const onCancel = () => { tap = -1; }; // the browser took the touch for scrolling
+    const onUp = () => {
+      if (drag < 0) return;
+      dragged.current = far > 14; // a real pull, not a click with a slight wobble
+      drag = -1;
+    };
+    const onCancel = () => { drag = -1; far = 0; };
 
     resize();
     const ro = new ResizeObserver(resize); ro.observe(st);
     st.addEventListener("pointermove", onMove);
     st.addEventListener("pointerleave", onLeave);
     st.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onWinMove);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onCancel);
     raf = requestAnimationFrame(frame);
@@ -169,7 +164,7 @@ export default function Clothesline() {
       cancelAnimationFrame(raf); ro.disconnect();
       st.removeEventListener("pointermove", onMove); st.removeEventListener("pointerleave", onLeave);
       st.removeEventListener("pointerdown", onDown); window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onCancel);
+      window.removeEventListener("pointercancel", onCancel); window.removeEventListener("pointermove", onWinMove);
     };
   }, []);
 
@@ -186,15 +181,15 @@ export default function Clothesline() {
         <canvas ref={canvas} className={s.canvas} aria-hidden="true" />
         <div ref={track} className={s.track}>
           {PRINTS.map((pr, i) => (
-            <div
+            <Link
               key={pr.title}
+              href={pr.slug ? `/work/${pr.slug}` : "mailto:viveksheetwal2000@gmail.com"}
               ref={(el) => { cards.current[i] = el; }}
               data-print={i}
               className={`${s.print} ${pr.shot || pr.live || pr.img ? "" : s.blank}`}
-              role="link"
-              tabIndex={0}
               aria-label={pr.slug ? `${pr.title}. Open case study` : "Open slot. Email me"}
-              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } }}
+              draggable={false}
+              onClick={(e) => { if (dragged.current) { e.preventDefault(); dragged.current = false; } }}
             >
               <span className={s.peg} aria-hidden="true"><i /><i /></span>
               <div className={s.paper}>
@@ -216,7 +211,7 @@ export default function Clothesline() {
                   <span>{pr.domain} · {pr.year}</span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
